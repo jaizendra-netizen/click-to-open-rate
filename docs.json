@@ -1,0 +1,10 @@
+{
+  "name": "click-to-open-rate",
+  "description": "Lua library and CLI: open rate, click rate and click-to-open rate per email campaign from a CSV of delivered, opens and clicks.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

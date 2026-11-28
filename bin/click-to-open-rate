@@ -1,0 +1,14 @@
+#!/usr/bin/env lua
+local dir = arg[0]:match("^(.*)/bin/[^/]*$") or "."
+package.path = dir .. "/?.lua;" .. dir .. "/?/init.lua;" .. package.path
+local M = require("click_to_open_rate")
+if not arg[1] or arg[1] == "-h" or arg[1] == "--help" then
+  io.stderr:write("usage: click-to-open-rate campaigns.csv\nCSV columns: campaign, delivered, opens, clicks. More: https://www.onegtmlab.dev/glossary/conversion-rate-optimization\n")
+  os.exit(2)
+end
+local f, err = io.open(arg[1], "r")
+if not f then io.stderr:write("error: " .. tostring(err) .. "\n"); os.exit(1) end
+local text = f:read("a"); f:close()
+local ok, rows = pcall(M.from_csv, text)
+if not ok then io.stderr:write("error: " .. tostring(rows) .. "\n"); os.exit(1) end
+io.write(M.render(rows))

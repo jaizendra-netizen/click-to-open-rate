@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>click-to-open-rate | OneGTMLab</title>
+<meta name="description" content="Lua library and CLI: open rate, click rate and click-to-open rate per email campaign from a CSV of delivered, opens and clicks.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>click-to-open-rate</h1>
+<p>Lua command line tool and library. Give it a CSV with delivered emails, opens and clicks per campaign and it prints the open rate (opens / delivered), the click rate (clicks / delivered) and the click-to-open rate (clicks / opens), best click-to-open first, plus the total. Rows for the same campaign are added together.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/conversion-rate-optimization">conversion rate optimization</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">luarocks install click-to-open-rate
+</code></pre>
+<h2>Use</h2>
+<p>CSV columns: campaign, delivered, opens, clicks. Opens cannot exceed delivered and clicks cannot exceed opens, or the tool stops with an error.</p>
+<pre class="notranslate"><code class="notranslate">$ lua bin/click-to-open-rate sample.csv
+campaign           delivered   opens  clicks  open rate  click rate  click-to-open
+product launch          3000     950     200      31.7%        6.7%          21.1%
+welcome series          1200     480      96      40.0%        8.0%          20.0%
+newsletter              2000     640      64      32.0%        3.2%          10.0%
+webinar invite           800     320      32      40.0%        4.0%          10.0%
+winback offer           1500     300      15      20.0%        1.0%           5.0%
+ALL                     8500    2690     407      31.6%        4.8%          15.1%
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">lua tests/run.lua
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/click-to-open-rate">github.com/jaizendra-netizen/click-to-open-rate</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
